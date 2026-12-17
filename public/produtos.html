@@ -286,6 +286,40 @@
             border-color: var(--black);
         }
 
+        .card-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .save-card-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .save-card-check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .btn-clear-card {
+            background: none;
+            border: none;
+            color: #b91c1c;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
         .payment-box {
             display: none;
             background-color: var(--bg-gray);
@@ -295,17 +329,54 @@
             margin: 14px 0;
         }
 
+        .pix-key-banner {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            padding: 8px 10px;
+            margin: 8px 0;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--black);
+        }
+
+        .qr-wrapper {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        #pixQrCanvas {
+            display: block;
+            margin: 8px auto;
+            border: 6px solid #ffffff;
+            background: #ffffff;
+        }
+
+        .qr-amount-info {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-top: 6px;
+        }
+
         .pix-code {
             display: block;
             font-family: monospace;
-            font-size: 1.05rem;
-            font-weight: 800;
+            font-size: 0.76rem;
+            word-break: break-all;
+            font-weight: 700;
             background: var(--white);
             border: 1px dashed #9ca3af;
             padding: 8px;
-            text-align: center;
+            text-align: left;
             margin: 8px 0 10px 0;
             color: var(--black);
+            max-height: 76px;
+            overflow-y: auto;
         }
 
         .btn-secondary-action {
@@ -326,57 +397,64 @@
             background-color: #e5e7eb;
         }
 
-        .confirm-payment-label {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--black);
-            margin-top: 8px;
-            cursor: pointer;
-        }
-
-        .confirm-payment-label input {
-            margin-top: 2px;
-            cursor: pointer;
-        }
-
-        .payment-status-badge {
-            display: none;
-            margin-top: 10px;
-            padding: 8px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            background-color: #dcfce7;
-            color: #166534;
-            border: 1px solid #86efac;
-        }
-
-        .btn-finish-order {
+        .btn-confirm-payment {
             width: 100%;
             background-color: var(--black);
             color: var(--white);
             border: none;
-            padding: 16px;
+            padding: 15px;
             border-radius: 4px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             cursor: pointer;
-            margin-top: 18px;
-            transition: background-color 0.25s ease, opacity 0.25s ease;
+            margin-top: 16px;
+            transition: background-color 0.25s ease;
         }
 
-        .btn-finish-order:hover:not(:disabled) {
+        .btn-confirm-payment:hover {
             background-color: #2b2b2b;
         }
 
-        .btn-finish-order:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
+        .order-confirmation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 6px;
+            background-color: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #14532d;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .order-confirmation-box h4 {
+            font-size: 0.95rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #166534;
+        }
+
+        .order-confirmation-box ul {
+            margin: 8px 0 12px 18px;
+        }
+
+        .btn-whatsapp-send {
+            width: 100%;
+            background-color: #166534;
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp-send:hover {
+            background-color: #14532d;
         }
 
         @media (max-width: 992px) {
@@ -795,7 +873,7 @@
                     <article class="product-card">
                         <div>
                             <div class="product-img-box">
-                                <img src="../assets/public/ebook.png" alt="E-book Neros Studio">
+                                <img src="../assets/produtos/ebook.png" alt="E-book Neros Studio">
                             </div>
                             <span class="product-badge">Digital • E-book</span>
                             <h3>E-book: Guia do Homem de Respeito</h3>
@@ -846,54 +924,69 @@
                         <label for="paymentType">Forma de Pagamento *</label>
                         <select id="paymentType" class="field-input" onchange="ShopUI.togglePayment()">
                             <option value="Pix">Pix</option>
-                            <option value="Cartão na Entrega (Débito/Crédito)">Cartão na Entrega (Débito/Crédito)</option>
-                            <option value="Dinheiro na Entrega">Dinheiro na Entrega</option>
+                            <option value="Cartão">Cartão (Crédito / Débito)</option>
                         </select>
                     </div>
 
-                    <!-- Bloco Pix com confirmação -->
+                    <!-- Bloco Pix com Chave Pix, QR Code e Copia e Cola -->
                     <div id="pixContainer" class="payment-box">
-                        <label style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Chave Pix (Celular):</label>
-                        <span class="pix-code">47989149089</span>
-                        <button type="button" class="btn-secondary-action" onclick="ShopUI.copyPix()">
-                            <i class="fa-regular fa-copy"></i> Copiar Chave Pix
+                        <label style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Chave Pix:</label>
+                        <div class="pix-key-banner">47989149089</div>
+                        <button type="button" class="btn-secondary-action" onclick="ShopUI.copyPixKey()">
+                            <i class="fa-regular fa-copy"></i> Copiar Chave Pix (47989149089)
                         </button>
-                        <label class="confirm-payment-label">
-                            <input type="checkbox" id="confirmPixCheck" onchange="ShopUI.updatePaymentStatus()">
-                            <span>Confirmo que realizei o pagamento via Pix no valor total do pedido.</span>
-                        </label>
-                    </div>
 
-                    <!-- Bloco Cartão na Entrega com confirmação -->
-                    <div id="cardContainer" class="payment-box">
-                        <p style="font-size: 0.82rem; color: var(--black); font-weight: 600; margin-bottom: 8px;">
-                            Pagamento na maquininha com o motoboy (Débito ou Crédito).
-                        </p>
-                        <label class="confirm-payment-label">
-                            <input type="checkbox" id="confirmCardCheck" onchange="ShopUI.updatePaymentStatus()">
-                            <span>Confirmo o pagamento no cartão na entrega.</span>
-                        </label>
-                    </div>
-
-                    <!-- Bloco Dinheiro na Entrega com troco e confirmação -->
-                    <div id="cashContainer" class="payment-box">
-                        <div class="field-box" style="margin-bottom: 10px;">
-                            <label for="changeFor">Troco para quanto?</label>
-                            <input type="text" id="changeFor" class="field-input" placeholder="Ex: R$ 100,00 (ou Sem troco)">
+                        <label style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Escaneie o QR Code no seu banco:</label>
+                        <div class="qr-wrapper">
+                            <canvas id="pixQrCanvas" width="168" height="168"></canvas>
+                            <div class="qr-amount-info" id="pixQrAmount">Valor no QR Code: R$ 0,00</div>
                         </div>
-                        <label class="confirm-payment-label">
-                            <input type="checkbox" id="confirmCashCheck" onchange="ShopUI.updatePaymentStatus()">
-                            <span>Confirmo o pagamento em dinheiro na entrega.</span>
-                        </label>
+
+                        <label style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase;">Pix Copia e Cola (com valor):</label>
+                        <span id="pixPayloadText" class="pix-code">Adicione itens para gerar o código</span>
+                        <button type="button" class="btn-secondary-action" onclick="ShopUI.copyPix()">
+                            <i class="fa-regular fa-copy"></i> Copiar Código Pix
+                        </button>
                     </div>
 
-                    <div id="paymentStatusBadge" class="payment-status-badge">
-                        <i class="fa-solid fa-circle-check"></i> Pagamento confirmado — pronto para enviar no WhatsApp!
+                    <!-- Bloco Cartão com dados e opção de salvar ou não -->
+                    <div id="cardContainer" class="payment-box">
+                        <div class="field-box">
+                            <label for="cardNumber">Número do Cartão *</label>
+                            <input type="text" id="cardNumber" class="field-input" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" oninput="ShopUI.formatCardNumber(this)">
+                        </div>
+
+                        <div class="field-box">
+                            <label for="cardHolder">Nome Impresso no Cartão *</label>
+                            <input type="text" id="cardHolder" class="field-input" placeholder="Como está no cartão">
+                        </div>
+
+                        <div class="card-row-2">
+                            <div class="field-box" style="margin-bottom: 0;">
+                                <label for="cardExpiry">Validade *</label>
+                                <input type="text" id="cardExpiry" class="field-input" inputmode="numeric" maxlength="5" placeholder="MM/AA" oninput="ShopUI.formatExpiry(this)">
+                            </div>
+                            <div class="field-box" style="margin-bottom: 0;">
+                                <label for="cardCvv">CVV *</label>
+                                <input type="password" id="cardCvv" class="field-input" inputmode="numeric" maxlength="4" placeholder="123">
+                            </div>
+                        </div>
+
+                        <div class="save-card-row">
+                            <label class="save-card-check">
+                                <input type="checkbox" id="saveCardCheck">
+                                <span>Salvar dados do cartão neste navegador</span>
+                            </label>
+                            <button type="button" class="btn-clear-card" onclick="ShopUI.clearSavedCard()">Esquecer cartão</button>
+                        </div>
                     </div>
 
-                    <button type="button" id="btnFinishOrder" class="btn-finish-order" onclick="ShopCheckout.send()" disabled>
-                        <i class="fa-brands fa-whatsapp"></i> Confirmar Pagamento para Enviar
+                    <button type="button" class="btn-confirm-payment" onclick="ShopCheckout.confirmAndFinish()">
+                        <i class="fa-solid fa-check-circle"></i> Confirmar e Concluir Pagamento
                     </button>
+
+                    <!-- Mensagem de confirmação com número do pedido, nome e itens -->
+                    <div id="orderConfirmationBox" class="order-confirmation-box"></div>
                 </form>
             </div>
         </aside>
@@ -914,6 +1007,281 @@
     </a>
 
     <script>
+        /* Gerador de Matriz QR Code local em Byte Mode (Versão 6 - L, 134 bytes max) */
+        const LocalQRMatrix = {
+            GF_EXP: new Uint8Array(256),
+            GF_LOG: new Uint8Array(256),
+
+            initGF() {
+                let x = 1;
+                for (let i = 0; i < 255; i++) {
+                    this.GF_EXP[i] = x;
+                    this.GF_LOG[x] = i;
+                    x <<= 1;
+                    if (x & 0x100) x ^= 0x11d;
+                }
+                for (let i = 255; i < 512; i++) {
+                    this.GF_EXP[i] = this.GF_EXP[i - 255];
+                }
+            },
+
+            gfMul(a, b) {
+                if (a === 0 || b === 0) return 0;
+                return this.GF_EXP[(this.GF_LOG[a] + this.GF_LOG[b]) % 255];
+            },
+
+            rsGeneratorPoly(nsym) {
+                let poly = [1];
+                for (let i = 0; i < nsym; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= this.gfMul(poly[j], this.GF_EXP[i]);
+                    }
+                    poly = next;
+                }
+                return poly.slice(1);
+            },
+
+            rsEncode(msg, nsym) {
+                const gen = this.rsGeneratorPoly(nsym);
+                const res = new Array(msg.length + nsym).fill(0);
+                for (let i = 0; i < msg.length; i++) res[i] = msg[i];
+                for (let i = 0; i < msg.length; i++) {
+                    const coef = res[i];
+                    if (coef !== 0) {
+                        for (let j = 0; j < nsym; j++) {
+                            res[i + 1 + j] ^= this.gfMul(gen[j], coef);
+                        }
+                    }
+                }
+                return res.slice(msg.length);
+            },
+
+            buildV6Matrix(text) {
+                if (!this.GF_EXP[1]) this.initGF();
+                const bytes = new TextEncoder().encode(text);
+                if (bytes.length > 130) return null;
+
+                const bits = [];
+                const pushBits = (val, len) => {
+                    for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+                };
+
+                pushBits(4, 4);
+                pushBits(bytes.length, 8);
+                for (const b of bytes) pushBits(b, 8);
+
+                const totalDataCodewords = 106;
+                const totalBits = totalDataCodewords * 8;
+                const remZero = Math.min(4, totalBits - bits.length);
+                for (let i = 0; i < remZero; i++) bits.push(0);
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const dataCw = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let v = 0;
+                    for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+                    dataCw.push(v);
+                }
+                let padToggle = 0;
+                while (dataCw.length < totalDataCodewords) {
+                    dataCw.push(padToggle === 0 ? 0xec : 0x11);
+                    padToggle ^= 1;
+                }
+
+                const b1Data = dataCw.slice(0, 53);
+                const b2Data = dataCw.slice(53);
+                const b1Ecc = this.rsEncode(b1Data, 18);
+                const b2Ecc = this.rsEncode(b2Data, 18);
+
+                const interleaved = [];
+                for (let i = 0; i < 53; i++) {
+                    interleaved.push(b1Data[i], b2Data[i]);
+                }
+                for (let i = 0; i < 18; i++) {
+                    interleaved.push(b1Ecc[i], b2Ecc[i]);
+                }
+
+                const size = 41;
+                const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+                const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+                const placeFinder = (r, c) => {
+                    for (let dr = -1; dr <= 7; dr++) {
+                        for (let dc = -1; dc <= 7; dc++) {
+                            const rr = r + dr;
+                            const cc = c + dc;
+                            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                            const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                            const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                            grid[rr][cc] = inBox && (border || center) ? 1 : 0;
+                            isFunc[rr][cc] = 1;
+                        }
+                    }
+                };
+
+                placeFinder(0, 0);
+                placeFinder(0, size - 7);
+                placeFinder(size - 7, 0);
+
+                const alignCenter = 34;
+                for (let dr = -2; dr <= 2; dr++) {
+                    for (let dc = -2; dc <= 2; dc++) {
+                        const rr = alignCenter + dr;
+                        const cc = alignCenter + dc;
+                        const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                        grid[rr][cc] = dark ? 1 : 0;
+                        isFunc[rr][cc] = 1;
+                    }
+                }
+
+                for (let i = 8; i < size - 8; i++) {
+                    const val = i % 2 === 0 ? 1 : 0;
+                    if (!isFunc[6][i]) { grid[6][i] = val; isFunc[6][i] = 1; }
+                    if (!isFunc[i][6]) { grid[i][6] = val; isFunc[i][6] = 1; }
+                }
+
+                grid[size - 8][8] = 1;
+                isFunc[size - 8][8] = 1;
+
+                for (let r = 0; r < 9; r++) {
+                    for (let c = 0; c < 9; c++) {
+                        if (grid[r][c] === -1) isFunc[r][c] = 1;
+                    }
+                }
+                for (let r = size - 8; r < size; r++) {
+                    for (let c = 0; c < 9; c++) {
+                        if (grid[r][c] === -1) isFunc[r][c] = 1;
+                    }
+                }
+                for (let r = 0; r < 9; r++) {
+                    for (let c = size - 8; c < size; c++) {
+                        if (grid[r][c] === -1) isFunc[r][c] = 1;
+                    }
+                }
+
+                const bitStream = [];
+                for (const cw of interleaved) {
+                    for (let i = 7; i >= 0; i--) bitStream.push((cw >> i) & 1);
+                }
+                for (let i = 0; i < 7; i++) bitStream.push(0);
+
+                let bitIdx = 0;
+                let dir = -1;
+                for (let col = size - 1; col >= 1; col -= 2) {
+                    if (col === 6) col = 5;
+                    const startRow = dir === -1 ? size - 1 : 0;
+                    const endRow = dir === -1 ? -1 : size;
+                    for (let row = startRow; row !== endRow; row += dir) {
+                        for (let cOffset = 0; cOffset < 2; cOffset++) {
+                            const c = col - cOffset;
+                            if (!isFunc[row][c]) {
+                                const rawBit = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
+                                const masked = (row + c) % 2 === 0 ? (rawBit ^ 1) : rawBit;
+                                grid[row][c] = masked;
+                            }
+                        }
+                    }
+                    dir = -dir;
+                }
+
+                const formatBits = [0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0];
+                const topLeftCoords = [
+                    [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+                    [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+                ];
+                for (let i = 0; i < 15; i++) {
+                    const [r, c] = topLeftCoords[i];
+                    grid[r][c] = formatBits[i];
+                }
+                for (let i = 0; i < 8; i++) {
+                    grid[size - 1 - i][8] = formatBits[i];
+                }
+                for (let i = 0; i < 7; i++) {
+                    grid[8][size - 7 + i] = formatBits[8 + i];
+                }
+
+                return grid;
+            },
+
+            drawToCanvas(canvas, text) {
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const grid = this.buildV6Matrix(text);
+                if (!grid) {
+                    ctx.fillStyle = '#111111';
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.fillText('Chave Pix: 47989149089', 14, 84);
+                    return;
+                }
+
+                const size = grid.length;
+                const cell = Math.floor(canvas.width / size);
+                const offset = Math.floor((canvas.width - cell * size) / 2);
+
+                ctx.fillStyle = '#000000';
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (grid[r][c] === 1) {
+                            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+                        }
+                    }
+                }
+            }
+        };
+
+        const PixEMV = {
+            PIX_KEY: '47989149089',
+            MERCHANT_NAME: 'NEROS STUDIO',
+            MERCHANT_CITY: 'JOINVILLE',
+
+            formatField(id, value) {
+                const len = String(value.length).padStart(2, '0');
+                return `${id}${len}${value}`;
+            },
+
+            crc16(payload) {
+                let crc = 0xFFFF;
+                for (let i = 0; i < payload.length; i++) {
+                    crc ^= payload.charCodeAt(i) << 8;
+                    for (let bit = 0; bit < 8; bit++) {
+                        if ((crc & 0x8000) !== 0) {
+                            crc = (crc << 1) ^ 0x1021;
+                        } else {
+                            crc <<= 1;
+                        }
+                        crc &= 0xFFFF;
+                    }
+                }
+                return crc.toString(16).toUpperCase().padStart(4, '0');
+            },
+
+            buildPayload(amountNumber) {
+                const amountStr = amountNumber.toFixed(2);
+                const gui = this.formatField('00', 'br.gov.bcb.pix');
+                const key = this.formatField('01', this.PIX_KEY);
+                const merchantAccountInfo = this.formatField('26', gui + key);
+
+                const payloadWithoutCrc =
+                    this.formatField('00', '01') +
+                    merchantAccountInfo +
+                    this.formatField('52', '0000') +
+                    this.formatField('53', '986') +
+                    this.formatField('54', amountStr) +
+                    this.formatField('58', 'BR') +
+                    this.formatField('59', this.MERCHANT_NAME.slice(0, 25)) +
+                    this.formatField('60', this.MERCHANT_CITY.slice(0, 15)) +
+                    this.formatField('62', this.formatField('05', '***'));
+
+                const finalPayload = `${payloadWithoutCrc}6304`;
+                return finalPayload + this.crc16(finalPayload);
+            }
+        };
+
         const BrandFilter = {
             select(brand, btnEl) {
                 document.querySelectorAll('.brand-tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -951,7 +1319,8 @@
         };
 
         const ShopUI = {
-            PIX_KEY: '47989149089',
+            currentPixPayload: '',
+            CARD_STORAGE_KEY: 'neros_saved_card_demo',
 
             init() {
                 const menuBtn = document.getElementById('menuBtn');
@@ -959,14 +1328,65 @@
                 if (menuBtn && navLinks) {
                     menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
                 }
+                this.loadSavedCard();
                 this.render();
                 this.toggleDelivery();
                 this.togglePayment();
             },
 
+            formatCardNumber(input) {
+                const digits = input.value.replace(/\D/g, '').slice(0, 16);
+                input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+            },
+
+            formatExpiry(input) {
+                const digits = input.value.replace(/\D/g, '').slice(0, 4);
+                input.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+            },
+
+            loadSavedCard() {
+                try {
+                    const raw = localStorage.getItem(this.CARD_STORAGE_KEY);
+                    if (!raw) return;
+                    const data = JSON.parse(raw);
+                    if (data.number) document.getElementById('cardNumber').value = data.number;
+                    if (data.holder) document.getElementById('cardHolder').value = data.holder;
+                    if (data.expiry) document.getElementById('cardExpiry').value = data.expiry;
+                    document.getElementById('saveCardCheck').checked = true;
+                } catch (_) {
+                    // Ignora erro de storage
+                }
+            },
+
+            handleCardPersistence() {
+                const saveChecked = document.getElementById('saveCardCheck').checked;
+                const number = document.getElementById('cardNumber').value.trim();
+                const holder = document.getElementById('cardHolder').value.trim();
+                const expiry = document.getElementById('cardExpiry').value.trim();
+
+                if (saveChecked) {
+                    localStorage.setItem(this.CARD_STORAGE_KEY, JSON.stringify({ number, holder, expiry }));
+                    return 'Salvo no navegador pelo cliente';
+                }
+
+                localStorage.removeItem(this.CARD_STORAGE_KEY);
+                return 'Não salvo (uso único)';
+            },
+
+            clearSavedCard() {
+                localStorage.removeItem(this.CARD_STORAGE_KEY);
+                document.getElementById('saveCardCheck').checked = false;
+                document.getElementById('cardNumber').value = '';
+                document.getElementById('cardHolder').value = '';
+                document.getElementById('cardExpiry').value = '';
+                document.getElementById('cardCvv').value = '';
+                alert('Dados do cartão removidos deste navegador.');
+            },
+
             render() {
                 const container = document.getElementById('cartContainer');
                 const totalEl = document.getElementById('cartTotal');
+                const totalValue = ShopCart.total();
 
                 if (ShopCart.items.length === 0) {
                     container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; padding: 12px 0;">Nenhum item adicionado ainda.</p>';
@@ -984,7 +1404,32 @@
                     `).join('');
                 }
 
-                totalEl.textContent = ShopCart.total().toFixed(2);
+                totalEl.textContent = totalValue.toFixed(2);
+                this.updatePixQrCode(totalValue);
+            },
+
+            updatePixQrCode(totalValue) {
+                const canvas = document.getElementById('pixQrCanvas');
+                const amountLabel = document.getElementById('pixQrAmount');
+                const payloadText = document.getElementById('pixPayloadText');
+
+                if (!canvas || !amountLabel || !payloadText) return;
+
+                amountLabel.textContent = `Valor no QR Code: R$ ${totalValue.toFixed(2)}`;
+
+                if (totalValue <= 0) {
+                    this.currentPixPayload = '';
+                    payloadText.textContent = `Chave Pix: ${PixEMV.PIX_KEY} — Adicione itens com valor para gerar o código`;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    return;
+                }
+
+                const payload = PixEMV.buildPayload(totalValue);
+                this.currentPixPayload = payload;
+                payloadText.textContent = payload;
+                LocalQRMatrix.drawToCanvas(canvas, payload);
             },
 
             toggleDelivery() {
@@ -996,61 +1441,50 @@
             togglePayment() {
                 const payment = document.getElementById('paymentType').value;
                 document.getElementById('pixContainer').style.display = payment === 'Pix' ? 'block' : 'none';
-                document.getElementById('cardContainer').style.display = payment === 'Cartão na Entrega (Débito/Crédito)' ? 'block' : 'none';
-                document.getElementById('cashContainer').style.display = payment === 'Dinheiro na Entrega' ? 'block' : 'none';
-                this.updatePaymentStatus();
+                document.getElementById('cardContainer').style.display = payment === 'Cartão' ? 'block' : 'none';
             },
 
-            isPaymentConfirmed() {
-                const payment = document.getElementById('paymentType').value;
-                if (payment === 'Pix') {
-                    return document.getElementById('confirmPixCheck').checked;
-                }
-                if (payment === 'Cartão na Entrega (Débito/Crédito)') {
-                    return document.getElementById('confirmCardCheck').checked;
-                }
-                if (payment === 'Dinheiro na Entrega') {
-                    return document.getElementById('confirmCashCheck').checked;
-                }
-                return false;
-            },
-
-            updatePaymentStatus() {
-                const confirmed = this.isPaymentConfirmed();
-                const badge = document.getElementById('paymentStatusBadge');
-                const btn = document.getElementById('btnFinishOrder');
-
-                badge.style.display = confirmed ? 'block' : 'none';
-                btn.disabled = !confirmed;
-                btn.innerHTML = confirmed
-                    ? '<i class="fa-brands fa-whatsapp"></i> Enviar Pedido Confirmado no WhatsApp'
-                    : '<i class="fa-brands fa-whatsapp"></i> Confirmar Pagamento para Enviar';
+            copyPixKey() {
+                navigator.clipboard.writeText(PixEMV.PIX_KEY).then(() => {
+                    alert(`Chave Pix ${PixEMV.PIX_KEY} copiada!`);
+                });
             },
 
             copyPix() {
-                navigator.clipboard.writeText(this.PIX_KEY).then(() => {
-                    alert('Chave Pix copiada!');
+                if (!this.currentPixPayload) {
+                    alert('Adicione itens ao pedido para gerar o código Pix.');
+                    return;
+                }
+                navigator.clipboard.writeText(this.currentPixPayload).then(() => {
+                    alert('Código Pix Copia e Cola copiado!');
                 });
             }
         };
 
         const ShopCheckout = {
             PHONE: '5547989149089',
+            lastMessage: '',
 
-            buildMessage(name, delivery, address, payment, change) {
-                let text = `*NOVO PEDIDO - NEROS STUDIO BARBEARIA*\n\n`;
+            generateOrderNumber() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                const rand = Math.floor(1000 + Math.random() * 9000);
+                return `NS-${y}${m}${d}-${rand}`;
+            },
+
+            buildMessage(orderNumber, name, delivery, address, paymentDetail) {
+                let text = `*PEDIDO CONCLUÍDO - NEROS STUDIO BARBEARIA*\n\n`;
+                text += `*Número do Pedido:* ${orderNumber}\n`;
                 text += `*Cliente:* ${name}\n`;
                 text += `*Recebimento:* ${delivery}\n`;
                 if (delivery === 'Entrega via Motoboy') {
                     text += `*Endereço:* ${address}\n`;
                 }
-                text += `*Pagamento:* ${payment}\n`;
-                text += `*Status do Pagamento:* CONFIRMADO PELO CLIENTE\n`;
-                if (payment === 'Dinheiro na Entrega' && change) {
-                    text += `*Troco para:* ${change}\n`;
-                }
+                text += `*Pagamento:* ${paymentDetail}\n`;
 
-                text += `\n*Itens do Pedido:*\n`;
+                text += `\n*Itens Pedidos:*\n`;
                 ShopCart.items.forEach(item => {
                     text += `• ${item.name} — R$ ${item.price.toFixed(2)}\n`;
                 });
@@ -1062,7 +1496,7 @@
                 window.open(`https://wa.me/${this.PHONE}?text=${encodeURIComponent(text)}`, '_blank');
             },
 
-            send() {
+            confirmAndFinish() {
                 if (ShopCart.items.length === 0) {
                     alert('Adicione pelo menos um produto ou e-book ao pedido.');
                     return;
@@ -1083,14 +1517,48 @@
                     return;
                 }
 
-                if (!ShopUI.isPaymentConfirmed()) {
-                    alert('Confirme o pagamento na opção escolhida antes de enviar o pedido.');
-                    return;
+                const payment = document.getElementById('paymentType').value;
+                let paymentSummary = `Pix — Chave ${PixEMV.PIX_KEY} (Confirmado)`;
+
+                if (payment === 'Cartão') {
+                    const cardDigits = document.getElementById('cardNumber').value.replace(/\D/g, '');
+                    const cardHolder = document.getElementById('cardHolder').value.trim();
+                    const cardExpiry = document.getElementById('cardExpiry').value.trim();
+                    const cardCvv = document.getElementById('cardCvv').value.trim();
+
+                    if (cardDigits.length < 13 || !cardHolder || cardExpiry.length < 5 || cardCvv.length < 3) {
+                        alert('Preencha corretamente os dados do cartão para concluir o pagamento.');
+                        return;
+                    }
+
+                    const last4 = cardDigits.slice(-4);
+                    const saveStatus = ShopUI.handleCardPersistence();
+                    paymentSummary = `Cartão final ${last4} (${cardHolder}) — ${saveStatus}`;
                 }
 
-                const payment = document.getElementById('paymentType').value;
-                const change = document.getElementById('changeFor').value.trim();
-                const message = this.buildMessage(name, delivery, address, payment, change);
+                const orderNumber = this.generateOrderNumber();
+                const total = ShopCart.total();
+                const message = this.buildMessage(orderNumber, name, delivery, address, paymentSummary);
+                this.lastMessage = message;
+
+                const itemsHtml = ShopCart.items
+                    .map(item => `<li>${item.name} — <strong>R$ ${item.price.toFixed(2)}</strong></li>`)
+                    .join('');
+
+                const box = document.getElementById('orderConfirmationBox');
+                box.innerHTML = `
+                    <h4><i class="fa-solid fa-circle-check"></i> Pagamento Concluído</h4>
+                    <p><strong>Número do Pedido:</strong> ${orderNumber}</p>
+                    <p><strong>Cliente:</strong> ${name}</p>
+                    <p><strong>Pagamento:</strong> ${paymentSummary}</p>
+                    <p><strong>Itens Pedidos:</strong></p>
+                    <ul>${itemsHtml}</ul>
+                    <p><strong>Total:</strong> R$ ${total.toFixed(2)}</p>
+                    <button type="button" class="btn-whatsapp-send" onclick="ShopCheckout.sendToWhatsApp(ShopCheckout.lastMessage)">
+                        <i class="fa-brands fa-whatsapp"></i> Enviar Comprovante no WhatsApp
+                    </button>
+                `;
+                box.style.display = 'block';
 
                 this.sendToWhatsApp(message);
             }
