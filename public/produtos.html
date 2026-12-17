@@ -466,6 +466,50 @@
             }
         }
     </style>
+
+    <style id="fix-cinza-quase-branco">
+        /* Cinza quase branco (#f3f4f6) no lugar do dourado na navbar e na linha do título */
+        :root {
+            --gold: #f3f4f6;
+            --primary: #f3f4f6;
+            --accent: #f3f4f6;
+        }
+
+        .heading-line,
+        .section-heading .heading-line {
+            background-color: #f3f4f6 !important;
+            background: #f3f4f6 !important;
+            border-color: #e5e7eb !important;
+        }
+
+        header .nav-links a:hover,
+        header .nav-links a:focus,
+        header .nav-links a:active,
+        header .nav-links a.active,
+        header .nav-links li.active a {
+            background-color: #f3f4f6 !important;
+            color: #000000 !important;
+            border-color: #f3f4f6 !important;
+            border-bottom-color: #d1d5db !important;
+            box-shadow: inset 0 -3px 0 #d1d5db !important;
+            border-radius: 4px !important;
+            outline: none !important;
+        }
+
+        header .nav-links a:hover::before,
+        header .nav-links a:hover::after,
+        header .nav-links a:focus::before,
+        header .nav-links a:focus::after,
+        header .nav-links a:active::before,
+        header .nav-links a:active::after,
+        header .nav-links a.active::before,
+        header .nav-links a.active::after,
+        header .nav-links li.active a::before,
+        header .nav-links li.active a::after {
+            background-color: #f3f4f6 !important;
+            border-color: #f3f4f6 !important;
+        }
+    </style>
 </head>
 <body>
 
@@ -478,7 +522,7 @@
                 <li><a href="../index.html#home">Início</a></li>
                 <li><a href="../index.html#sobre">Quem Somos</a></li>
                 <li><a href="../index.html#servicos">Nossos Serviços</a></li>
-                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="produtos.html" class="active">Produtos</a></li>
                 <li><a href="../index.html#avaliacoes">Avaliações</a></li>
                 <li><a href="../index.html#contato">Contato</a></li>
             </ul>
@@ -1101,6 +1145,15 @@
                 if (menuBtn && navLinks) {
                     menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
                 }
+
+                const navItems = document.querySelectorAll('#navLinks a');
+                navItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        navItems.forEach(a => a.classList.remove('active'));
+                        item.classList.add('active');
+                    });
+                });
+
                 this.loadSavedCard();
                 this.render();
                 this.toggleDelivery();
