@@ -9,6 +9,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
     <style>
         .shop-wrapper {
@@ -344,7 +345,7 @@
             background: var(--white);
             border: 1px solid var(--border-light);
             border-radius: 6px;
-            padding: 12px;
+            padding: 14px;
             margin: 10px 0;
             text-align: center;
         }
@@ -352,7 +353,6 @@
         #pixQrCanvas {
             display: block;
             margin: 8px auto;
-            border: 6px solid #ffffff;
             background: #ffffff;
         }
 
@@ -938,7 +938,7 @@
 
                         <label style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Escaneie o QR Code no seu banco:</label>
                         <div class="qr-wrapper">
-                            <canvas id="pixQrCanvas" width="168" height="168"></canvas>
+                            <canvas id="pixQrCanvas" width="220" height="220"></canvas>
                             <div class="qr-amount-info" id="pixQrAmount">Valor no QR Code: R$ 0,00</div>
                         </div>
 
@@ -1007,235 +1007,8 @@
     </a>
 
     <script>
-        /* Gerador de Matriz QR Code local em Byte Mode (Versão 6 - L, 134 bytes max) */
-        const LocalQRMatrix = {
-            GF_EXP: new Uint8Array(256),
-            GF_LOG: new Uint8Array(256),
-
-            initGF() {
-                let x = 1;
-                for (let i = 0; i < 255; i++) {
-                    this.GF_EXP[i] = x;
-                    this.GF_LOG[x] = i;
-                    x <<= 1;
-                    if (x & 0x100) x ^= 0x11d;
-                }
-                for (let i = 255; i < 512; i++) {
-                    this.GF_EXP[i] = this.GF_EXP[i - 255];
-                }
-            },
-
-            gfMul(a, b) {
-                if (a === 0 || b === 0) return 0;
-                return this.GF_EXP[(this.GF_LOG[a] + this.GF_LOG[b]) % 255];
-            },
-
-            rsGeneratorPoly(nsym) {
-                let poly = [1];
-                for (let i = 0; i < nsym; i++) {
-                    const next = new Array(poly.length + 1).fill(0);
-                    for (let j = 0; j < poly.length; j++) {
-                        next[j] ^= poly[j];
-                        next[j + 1] ^= this.gfMul(poly[j], this.GF_EXP[i]);
-                    }
-                    poly = next;
-                }
-                return poly.slice(1);
-            },
-
-            rsEncode(msg, nsym) {
-                const gen = this.rsGeneratorPoly(nsym);
-                const res = new Array(msg.length + nsym).fill(0);
-                for (let i = 0; i < msg.length; i++) res[i] = msg[i];
-                for (let i = 0; i < msg.length; i++) {
-                    const coef = res[i];
-                    if (coef !== 0) {
-                        for (let j = 0; j < nsym; j++) {
-                            res[i + 1 + j] ^= this.gfMul(gen[j], coef);
-                        }
-                    }
-                }
-                return res.slice(msg.length);
-            },
-
-            buildV6Matrix(text) {
-                if (!this.GF_EXP[1]) this.initGF();
-                const bytes = new TextEncoder().encode(text);
-                if (bytes.length > 130) return null;
-
-                const bits = [];
-                const pushBits = (val, len) => {
-                    for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-                };
-
-                pushBits(4, 4);
-                pushBits(bytes.length, 8);
-                for (const b of bytes) pushBits(b, 8);
-
-                const totalDataCodewords = 106;
-                const totalBits = totalDataCodewords * 8;
-                const remZero = Math.min(4, totalBits - bits.length);
-                for (let i = 0; i < remZero; i++) bits.push(0);
-                while (bits.length % 8 !== 0) bits.push(0);
-
-                const dataCw = [];
-                for (let i = 0; i < bits.length; i += 8) {
-                    let v = 0;
-                    for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-                    dataCw.push(v);
-                }
-                let padToggle = 0;
-                while (dataCw.length < totalDataCodewords) {
-                    dataCw.push(padToggle === 0 ? 0xec : 0x11);
-                    padToggle ^= 1;
-                }
-
-                const b1Data = dataCw.slice(0, 53);
-                const b2Data = dataCw.slice(53);
-                const b1Ecc = this.rsEncode(b1Data, 18);
-                const b2Ecc = this.rsEncode(b2Data, 18);
-
-                const interleaved = [];
-                for (let i = 0; i < 53; i++) {
-                    interleaved.push(b1Data[i], b2Data[i]);
-                }
-                for (let i = 0; i < 18; i++) {
-                    interleaved.push(b1Ecc[i], b2Ecc[i]);
-                }
-
-                const size = 41;
-                const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
-                const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
-
-                const placeFinder = (r, c) => {
-                    for (let dr = -1; dr <= 7; dr++) {
-                        for (let dc = -1; dc <= 7; dc++) {
-                            const rr = r + dr;
-                            const cc = c + dc;
-                            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-                            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-                            const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-                            const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-                            grid[rr][cc] = inBox && (border || center) ? 1 : 0;
-                            isFunc[rr][cc] = 1;
-                        }
-                    }
-                };
-
-                placeFinder(0, 0);
-                placeFinder(0, size - 7);
-                placeFinder(size - 7, 0);
-
-                const alignCenter = 34;
-                for (let dr = -2; dr <= 2; dr++) {
-                    for (let dc = -2; dc <= 2; dc++) {
-                        const rr = alignCenter + dr;
-                        const cc = alignCenter + dc;
-                        const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-                        grid[rr][cc] = dark ? 1 : 0;
-                        isFunc[rr][cc] = 1;
-                    }
-                }
-
-                for (let i = 8; i < size - 8; i++) {
-                    const val = i % 2 === 0 ? 1 : 0;
-                    if (!isFunc[6][i]) { grid[6][i] = val; isFunc[6][i] = 1; }
-                    if (!isFunc[i][6]) { grid[i][6] = val; isFunc[i][6] = 1; }
-                }
-
-                grid[size - 8][8] = 1;
-                isFunc[size - 8][8] = 1;
-
-                for (let r = 0; r < 9; r++) {
-                    for (let c = 0; c < 9; c++) {
-                        if (grid[r][c] === -1) isFunc[r][c] = 1;
-                    }
-                }
-                for (let r = size - 8; r < size; r++) {
-                    for (let c = 0; c < 9; c++) {
-                        if (grid[r][c] === -1) isFunc[r][c] = 1;
-                    }
-                }
-                for (let r = 0; r < 9; r++) {
-                    for (let c = size - 8; c < size; c++) {
-                        if (grid[r][c] === -1) isFunc[r][c] = 1;
-                    }
-                }
-
-                const bitStream = [];
-                for (const cw of interleaved) {
-                    for (let i = 7; i >= 0; i--) bitStream.push((cw >> i) & 1);
-                }
-                for (let i = 0; i < 7; i++) bitStream.push(0);
-
-                let bitIdx = 0;
-                let dir = -1;
-                for (let col = size - 1; col >= 1; col -= 2) {
-                    if (col === 6) col = 5;
-                    const startRow = dir === -1 ? size - 1 : 0;
-                    const endRow = dir === -1 ? -1 : size;
-                    for (let row = startRow; row !== endRow; row += dir) {
-                        for (let cOffset = 0; cOffset < 2; cOffset++) {
-                            const c = col - cOffset;
-                            if (!isFunc[row][c]) {
-                                const rawBit = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
-                                const masked = (row + c) % 2 === 0 ? (rawBit ^ 1) : rawBit;
-                                grid[row][c] = masked;
-                            }
-                        }
-                    }
-                    dir = -dir;
-                }
-
-                const formatBits = [0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0];
-                const topLeftCoords = [
-                    [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
-                    [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
-                ];
-                for (let i = 0; i < 15; i++) {
-                    const [r, c] = topLeftCoords[i];
-                    grid[r][c] = formatBits[i];
-                }
-                for (let i = 0; i < 8; i++) {
-                    grid[size - 1 - i][8] = formatBits[i];
-                }
-                for (let i = 0; i < 7; i++) {
-                    grid[8][size - 7 + i] = formatBits[8 + i];
-                }
-
-                return grid;
-            },
-
-            drawToCanvas(canvas, text) {
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                const grid = this.buildV6Matrix(text);
-                if (!grid) {
-                    ctx.fillStyle = '#111111';
-                    ctx.font = 'bold 12px sans-serif';
-                    ctx.fillText('Chave Pix: 47989149089', 14, 84);
-                    return;
-                }
-
-                const size = grid.length;
-                const cell = Math.floor(canvas.width / size);
-                const offset = Math.floor((canvas.width - cell * size) / 2);
-
-                ctx.fillStyle = '#000000';
-                for (let r = 0; r < size; r++) {
-                    for (let c = 0; c < size; c++) {
-                        if (grid[r][c] === 1) {
-                            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-                        }
-                    }
-                }
-            }
-        };
-
         const PixEMV = {
-            PIX_KEY: '47989149089',
+            PIX_KEY: '+5547989149089',
             MERCHANT_NAME: 'NEROS STUDIO',
             MERCHANT_CITY: 'JOINVILLE',
 
@@ -1417,19 +1190,42 @@
 
                 amountLabel.textContent = `Valor no QR Code: R$ ${totalValue.toFixed(2)}`;
 
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
                 if (totalValue <= 0) {
                     this.currentPixPayload = '';
-                    payloadText.textContent = `Chave Pix: ${PixEMV.PIX_KEY} — Adicione itens com valor para gerar o código`;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    payloadText.textContent = 'Chave Pix: 47989149089 — Adicione itens com valor para gerar o código';
                     return;
                 }
 
                 const payload = PixEMV.buildPayload(totalValue);
                 this.currentPixPayload = payload;
                 payloadText.textContent = payload;
-                LocalQRMatrix.drawToCanvas(canvas, payload);
+
+                if (typeof qrcode === 'function') {
+                    const qr = qrcode(0, 'M');
+                    qr.addData(payload);
+                    qr.make();
+
+                    const count = qr.getModuleCount();
+                    const margin = 16;
+                    const cellSize = (canvas.width - margin * 2) / count;
+
+                    ctx.fillStyle = '#000000';
+                    for (let r = 0; r < count; r++) {
+                        for (let c = 0; c < count; c++) {
+                            if (qr.isDark(r, c)) {
+                                const x = Math.round(margin + c * cellSize);
+                                const y = Math.round(margin + r * cellSize);
+                                const w = Math.ceil(cellSize);
+                                const h = Math.ceil(cellSize);
+                                ctx.fillRect(x, y, w, h);
+                            }
+                        }
+                    }
+                }
             },
 
             toggleDelivery() {
@@ -1445,8 +1241,8 @@
             },
 
             copyPixKey() {
-                navigator.clipboard.writeText(PixEMV.PIX_KEY).then(() => {
-                    alert(`Chave Pix ${PixEMV.PIX_KEY} copiada!`);
+                navigator.clipboard.writeText('47989149089').then(() => {
+                    alert('Chave Pix 47989149089 copiada!');
                 });
             },
 
@@ -1518,7 +1314,7 @@
                 }
 
                 const payment = document.getElementById('paymentType').value;
-                let paymentSummary = `Pix — Chave ${PixEMV.PIX_KEY} (Confirmado)`;
+                let paymentSummary = 'Pix — Chave 47989149089 (Confirmado)';
 
                 if (payment === 'Cartão') {
                     const cardDigits = document.getElementById('cardNumber').value.replace(/\D/g, '');
