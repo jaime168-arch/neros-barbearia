@@ -10,506 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-
-    <style>
-        .shop-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 390px;
-            gap: 40px;
-            margin-top: 130px;
-            margin-bottom: 80px;
-            align-items: start;
-        }
-
-        /* Abas de Filtro por Marca */
-        .brand-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 24px 0 32px 0;
-        }
-
-        .brand-tab-btn {
-            background-color: var(--bg-gray);
-            color: var(--black);
-            border: 1px solid var(--border-light);
-            padding: 10px 20px;
-            border-radius: 4px;
-            font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .brand-tab-btn:hover,
-        .brand-tab-btn.active {
-            background-color: var(--black);
-            color: var(--white);
-            border-color: var(--black);
-        }
-
-        .brand-section {
-            margin-bottom: 48px;
-        }
-
-        .brand-title {
-            font-size: 1.35rem;
-            font-weight: 900;
-            color: var(--black);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding-bottom: 10px;
-            margin-bottom: 22px;
-            border-bottom: 2px solid var(--black);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand-title span {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .catalog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 22px;
-        }
-
-        .product-card {
-            background-color: var(--bg-gray);
-            border: 1px solid var(--border-light);
-            border-radius: 8px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--black);
-        }
-
-        .product-img-box {
-            width: 100%;
-            height: 200px;
-            background-color: var(--white);
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            overflow: hidden;
-        }
-
-        .product-img-box img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .product-badge {
-            display: inline-block;
-            background-color: var(--black);
-            color: var(--white);
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
-
-        .product-card h3 {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--black);
-            margin-bottom: 8px;
-        }
-
-        .product-card p {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 14px;
-        }
-
-        .variant-select {
-            width: 100%;
-            padding: 9px 10px;
-            border: 1px solid var(--border-light);
-            border-radius: 4px;
-            background-color: var(--white);
-            font-family: inherit;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--black);
-            margin-bottom: 14px;
-        }
-
-        .product-bottom {
-            border-top: 1px solid var(--border-light);
-            padding-top: 14px;
-        }
-
-        .product-price {
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: var(--black);
-            margin-bottom: 12px;
-        }
-
-        .product-price small {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .btn-add-product {
-            width: 100%;
-            background-color: var(--black);
-            color: var(--white);
-            border: 1px solid var(--black);
-            padding: 11px;
-            border-radius: 4px;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .btn-add-product:hover {
-            background-color: #2b2b2b;
-            border-color: #2b2b2b;
-        }
-
-        /* Painel Lateral do Pedido */
-        .checkout-panel {
-            background-color: var(--white);
-            border: 1px solid var(--border-light);
-            border-top: 4px solid var(--black);
-            border-radius: 8px;
-            padding: 28px;
-            position: sticky;
-            top: 110px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .checkout-panel h3 {
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: var(--black);
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--bg-gray);
-        }
-
-        .cart-list {
-            max-height: 240px;
-            overflow-y: auto;
-            margin-bottom: 16px;
-        }
-
-        .cart-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border-light);
-            font-size: 0.9rem;
-        }
-
-        .cart-row-details {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .cart-row-price {
-            font-weight: 700;
-            color: var(--black);
-        }
-
-        .btn-remove-item {
-            background: none;
-            border: none;
-            color: #b91c1c;
-            cursor: pointer;
-            font-size: 0.95rem;
-            padding: 4px 8px;
-        }
-
-        .cart-summary-total {
-            background-color: var(--bg-gray);
-            padding: 14px;
-            border-radius: 4px;
-            text-align: right;
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--black);
-            margin-bottom: 22px;
-        }
-
-        .field-box {
-            margin-bottom: 14px;
-        }
-
-        .field-box label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--black);
-            margin-bottom: 6px;
-        }
-
-        .field-input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid var(--border-light);
-            border-radius: 4px;
-            font-family: inherit;
-            font-size: 0.92rem;
-            box-sizing: border-box;
-        }
-
-        .field-input:focus {
-            outline: none;
-            border-color: var(--black);
-        }
-
-        .card-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .save-card-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-top: 8px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--black);
-        }
-
-        .save-card-check {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .btn-clear-card {
-            background: none;
-            border: none;
-            color: #b91c1c;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        .payment-box {
-            display: none;
-            background-color: var(--bg-gray);
-            border-left: 4px solid var(--black);
-            padding: 14px;
-            border-radius: 0 4px 4px 0;
-            margin: 14px 0;
-        }
-
-        .pix-key-banner {
-            background: var(--white);
-            border: 1px solid var(--border-light);
-            border-radius: 4px;
-            padding: 8px 10px;
-            margin: 8px 0;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--black);
-        }
-
-        .qr-wrapper {
-            background: var(--white);
-            border: 1px solid var(--border-light);
-            border-radius: 6px;
-            padding: 14px;
-            margin: 10px 0;
-            text-align: center;
-        }
-
-        #pixQrCanvas {
-            display: block;
-            margin: 8px auto;
-            background: #ffffff;
-        }
-
-        .qr-amount-info {
-            font-size: 0.85rem;
-            font-weight: 800;
-            color: var(--black);
-            margin-top: 6px;
-        }
-
-        .pix-code {
-            display: block;
-            font-family: monospace;
-            font-size: 0.76rem;
-            word-break: break-all;
-            font-weight: 700;
-            background: var(--white);
-            border: 1px dashed #9ca3af;
-            padding: 8px;
-            text-align: left;
-            margin: 8px 0 10px 0;
-            color: var(--black);
-            max-height: 76px;
-            overflow-y: auto;
-        }
-
-        .btn-secondary-action {
-            width: 100%;
-            background-color: var(--white);
-            color: var(--black);
-            border: 1px solid var(--black);
-            padding: 8px 10px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            margin-bottom: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-secondary-action:hover {
-            background-color: #e5e7eb;
-        }
-
-        .btn-confirm-payment {
-            width: 100%;
-            background-color: var(--black);
-            color: var(--white);
-            border: none;
-            padding: 15px;
-            border-radius: 4px;
-            font-size: 0.92rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            margin-top: 16px;
-            transition: background-color 0.25s ease;
-        }
-
-        .btn-confirm-payment:hover {
-            background-color: #2b2b2b;
-        }
-
-        .order-confirmation-box {
-            display: none;
-            margin-top: 16px;
-            padding: 16px;
-            border-radius: 6px;
-            background-color: #f0fdf4;
-            border: 1px solid #86efac;
-            color: #14532d;
-            font-size: 0.86rem;
-            line-height: 1.5;
-        }
-
-        .order-confirmation-box h4 {
-            font-size: 0.95rem;
-            font-weight: 900;
-            margin-bottom: 8px;
-            color: #166534;
-        }
-
-        .order-confirmation-box ul {
-            margin: 8px 0 12px 18px;
-        }
-
-        .btn-whatsapp-send {
-            width: 100%;
-            background-color: #166534;
-            color: var(--white);
-            border: none;
-            padding: 12px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-
-        .btn-whatsapp-send:hover {
-            background-color: #14532d;
-        }
-
-        @media (max-width: 992px) {
-            .shop-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .checkout-panel {
-                position: static;
-            }
-        }
-    </style>
-
-    <style id="fix-cinza-quase-branco">
-        /* Cinza quase branco (#f3f4f6) no lugar do dourado na navbar e na linha do título */
-        :root {
-            --gold: #f3f4f6;
-            --primary: #f3f4f6;
-            --accent: #f3f4f6;
-        }
-
-        .heading-line,
-        .section-heading .heading-line {
-            background-color: #f3f4f6 !important;
-            background: #f3f4f6 !important;
-            border-color: #e5e7eb !important;
-        }
-
-        header .nav-links a:hover,
-        header .nav-links a:focus,
-        header .nav-links a:active,
-        header .nav-links a.active,
-        header .nav-links li.active a {
-            background-color: #f3f4f6 !important;
-            color: #000000 !important;
-            border-color: #f3f4f6 !important;
-            border-bottom-color: #d1d5db !important;
-            box-shadow: inset 0 -3px 0 #d1d5db !important;
-            border-radius: 4px !important;
-            outline: none !important;
-        }
-
-        header .nav-links a:hover::before,
-        header .nav-links a:hover::after,
-        header .nav-links a:focus::before,
-        header .nav-links a:focus::after,
-        header .nav-links a:active::before,
-        header .nav-links a:active::after,
-        header .nav-links a.active::before,
-        header .nav-links a.active::after,
-        header .nav-links li.active a::before,
-        header .nav-links li.active a::after {
-            background-color: #f3f4f6 !important;
-            border-color: #f3f4f6 !important;
-        }
-    </style>
 </head>
 <body>
 
@@ -540,7 +40,6 @@
             </div>
             <p class="services-intro">Filtre pela marca de sua preferência, adicione os produtos ao pedido, confirme o pagamento e envie direto pelo WhatsApp.</p>
 
-            <!-- Botões de Filtro por Marca -->
             <div class="brand-tabs">
                 <button type="button" class="brand-tab-btn active" onclick="BrandFilter.select('all', this)">Todos os Produtos</button>
                 <button type="button" class="brand-tab-btn" onclick="BrandFilter.select('belluomo', this)">Bell'Uomo</button>
@@ -548,20 +47,14 @@
                 <button type="button" class="brand-tab-btn" onclick="BrandFilter.select('outros', this)">Outros & E-book</button>
             </div>
 
-            <!-- ==========================================
-                 MARCA 1: BELL'UOMO
-                 ========================================== -->
             <section class="brand-section" data-brand="belluomo">
                 <div class="brand-title">
                     Linha Bell'Uomo <span>Cabelo & Barba</span>
                 </div>
-
                 <div class="catalog-grid">
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/cerasfu.png" alt="Cera Mate Sfumato Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/cerasfu.png" alt="Cera Mate Sfumato Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo</span>
                             <h3>Cera Mate Sfumato</h3>
                             <p>Fixação forte (9/10) com efeito mate seco que mantém o visual natural o dia todo.</p>
@@ -580,9 +73,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/balmb.png" alt="Balm White Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/balmb.png" alt="Balm White Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo • Linha White</span>
                             <h3>Balm White</h3>
                             <p>Com manteiga de karité e cera de abelha para hidratar, alinhar e acalmar a pele.</p>
@@ -601,9 +92,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/cerabag.png" alt="Cera Bagnato Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/cerabag.png" alt="Cera Bagnato Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo • Linha Gold</span>
                             <h3>Cera Bagnato</h3>
                             <p>100g com fixação forte e efeito brilho para penteados alinhados sem oleosidade.</p>
@@ -618,9 +107,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/cerabamb.png" alt="Cera Bambino Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/cerabamb.png" alt="Cera Bambino Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo</span>
                             <h3>Cera Bambino</h3>
                             <p>Modelagem leve e suave, ideal para penteados naturais e uso diário sem pesar.</p>
@@ -635,9 +122,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/cerasb.png" alt="Cera Premium Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/cerasb.png" alt="Cera Premium Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo</span>
                             <h3>Cera Premium</h3>
                             <p>Alta definição, controle prolongado e acabamento sofisticado para o penteado.</p>
@@ -652,9 +137,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/cerar.png" alt="Cera Reale Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/cerar.png" alt="Cera Reale Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo • Linha Gold</span>
                             <h3>Cera Reale</h3>
                             <p>100g para modelar e fixar com acabamento seco e natural em todos os tipos de cabelo.</p>
@@ -669,9 +152,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/oleob.png" alt="Óleo de Barba Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/oleob.png" alt="Óleo de Barba Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo • Linha White</span>
                             <h3>Óleo de Barba (30ml)</h3>
                             <p>Hidratação instantânea, nutrição, redução de frizz e aroma refinado.</p>
@@ -686,9 +167,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/pomadab.png" alt="Pomada em Pó Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/pomadab.png" alt="Pomada em Pó Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo</span>
                             <h3>Pomada em Pó</h3>
                             <p>Volume imediato na raiz, textura seca e controle natural da oleosidade.</p>
@@ -703,9 +182,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/shampoob.png" alt="Shampoo Bell'Uomo">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/shampoob.png" alt="Shampoo Bell'Uomo"></div>
                             <span class="product-badge">Bell'Uomo • Linha Gold</span>
                             <h3>Shampoo Mentolado</h3>
                             <p>Limpeza profunda e refrescante com mentol e óleo de melaleuca para cabelo e barba.</p>
@@ -724,20 +201,14 @@
                 </div>
             </section>
 
-            <!-- ==========================================
-                 MARCA 2: FOX FOR MEN
-                 ========================================== -->
             <section class="brand-section" data-brand="fox">
                 <div class="brand-title">
                     Linha Fox For Men <span>Performance & Estilo</span>
                 </div>
-
                 <div class="catalog-grid">
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/foxbalm.png" alt="Balm Fox For Men">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/foxbalm.png" alt="Balm Fox For Men"></div>
                             <span class="product-badge">Fox For Men</span>
                             <h3>Balm Fox (120ml)</h3>
                             <p>Hidrata e reduz o frizz nos fios rebeldes da barba mantendo o alinhamento.</p>
@@ -752,9 +223,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/foxleavein.png" alt="Leave-in Fox For Men">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/foxleavein.png" alt="Leave-in Fox For Men"></div>
                             <span class="product-badge">Fox For Men</span>
                             <h3>Leave-in Fox (240ml)</h3>
                             <p>Hidratação intensa, proteção térmica, controle de frizz, brilho e maciez.</p>
@@ -769,9 +238,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/oleofox.png" alt="Óleo de Barba Fox For Men">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/oleofox.png" alt="Óleo de Barba Fox For Men"></div>
                             <span class="product-badge">Fox For Men</span>
                             <h3>Óleo de Barba Fox (30ml)</h3>
                             <p>Promove hidratação, maciez e alinhamento diário para os fios da barba.</p>
@@ -786,9 +253,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/pcaramelofox.png" alt="Pomada Caramelo Fox For Men">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/pcaramelofox.png" alt="Pomada Caramelo Fox For Men"></div>
                             <span class="product-badge">Fox For Men • Fixação Extra Forte</span>
                             <h3>Pomada Caramelo Fox (80g)</h3>
                             <p>Cera modeladora com fixação extra forte para todos os tipos de cabelo.</p>
@@ -803,9 +268,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/pomadapofox.png" alt="Pomada em Pó Fox For Men">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/pomadapofox.png" alt="Pomada em Pó Fox For Men"></div>
                             <span class="product-badge">Fox For Men • Efeito Matte</span>
                             <h3>Pomada em Pó Fox (7g)</h3>
                             <p>Pó modelador efeito matte com controle de oleosidade e volume imediato.</p>
@@ -820,9 +283,7 @@
 
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/pomadaseco.png" alt="Pomada Toque Seco Fox For Men">
-                            </div>
+                            <div class="product-img-box"><img src="../assets/pomadaseco.png" alt="Pomada Toque Seco Fox For Men"></div>
                             <span class="product-badge">Fox For Men • Toque Seco</span>
                             <h3>Pomada Toque Seco Fox (80g)</h3>
                             <p>Wax modeladora com efeito e toque seco para deixar os fios alinhados.</p>
@@ -834,99 +295,25 @@
                             </button>
                         </div>
                     </article>
-
-                    <article class="product-card">
-                        <div>
-                            <div class="product-img-box">
-                                <img src="../assets/groomingF.png" alt="Grooming Fox For Men">
-                            </div>
-                            <span class="product-badge">Fox For Men • Grooming</span>
-                            <h3>Grooming Fox (240ml)</h3>
-                            <p>Barba, cabelo e bigode com proteção térmica, controle de frizz, volume e textura natural.</p>
-                        </div>
-                        <div class="product-bottom">
-                            <div class="product-price">R$ 69,90</div>
-                            <button type="button" class="btn-add-product" onclick="ShopCart.add('Grooming Fox (240ml)', 69.90)">
-                                <i class="fa-solid fa-cart-plus"></i> Adicionar
-                            </button>
-                        </div>
-                    </article>
                 </div>
             </section>
 
-            <!-- ==========================================
-                 OUTROS PRODUTOS & E-BOOK
-                 ========================================== -->
             <section class="brand-section" data-brand="outros">
                 <div class="brand-title">
-                    Cuidados Especiais & E-book <span>Exclusivos</span>
+                    E-book Exclusivo <span>Conteúdo Digital</span>
                 </div>
-
                 <div class="catalog-grid">
                     <article class="product-card">
                         <div>
-                            <div class="product-img-box">
-                                <img src="../assets/produtos/estimulante-barba.png" alt="Estimulante de Barba">
-                            </div>
-                            <span class="product-badge">Barba</span>
-                            <h3>Estimulante de Barba</h3>
-                            <p>Auxilia no fortalecimento e preenchimento dos fios da barba.</p>
-                        </div>
-                        <div class="product-bottom">
-                            <div class="product-price">R$ 0,00 <small>Consultar valor no pedido</small></div>
-                            <button type="button" class="btn-add-product" onclick="ShopCart.add('Estimulante de Barba', 0.00)">
-                                <i class="fa-solid fa-cart-plus"></i> Adicionar
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="product-card">
-                        <div>
-                            <div class="product-img-box">
-                                <img src="../assets/produtos/shampoo-barba.png" alt="Shampoo de Barba">
-                            </div>
-                            <span class="product-badge">Barba</span>
-                            <h3>Shampoo de Barba</h3>
-                            <p>Limpeza suave e refrescante específica para higienizar os fios da barba.</p>
-                        </div>
-                        <div class="product-bottom">
-                            <div class="product-price">R$ 0,00 <small>Consultar valor no pedido</small></div>
-                            <button type="button" class="btn-add-product" onclick="ShopCart.add('Shampoo de Barba', 0.00)">
-                                <i class="fa-solid fa-cart-plus"></i> Adicionar
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="product-card">
-                        <div>
-                            <div class="product-img-box">
-                                <img src="../assets/produtos/shampoo-cabelo.png" alt="Shampoo de Cabelo">
-                            </div>
-                            <span class="product-badge">Cabelo</span>
-                            <h3>Shampoo de Cabelo</h3>
-                            <p>Higienização diária que limpa o couro cabeludo sem ressecar os fios.</p>
-                        </div>
-                        <div class="product-bottom">
-                            <div class="product-price">R$ 0,00 <small>Consultar valor no pedido</small></div>
-                            <button type="button" class="btn-add-product" onclick="ShopCart.add('Shampoo de Cabelo', 0.00)">
-                                <i class="fa-solid fa-cart-plus"></i> Adicionar
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="product-card">
-                        <div>
-                            <div class="product-img-box">
-                                <img src="../assets/produtos/ebook.png" alt="E-book Neros Studio">
-                            </div>
-                            <span class="product-badge">Digital • E-book</span>
+                            <div class="product-img-box"><img src="../assets/ebook.png" alt="E-book Guia do Homem de Respeito"></div>
+                            <span class="product-badge">Digital</span>
                             <h3>E-book: Guia do Homem de Respeito</h3>
-                            <p>Conteúdo exclusivo do Reyber Alexander com dicas práticas de cuidados com barba, cabelo e estilo.</p>
+                            <p>Guia prático do Reyber Alexander sobre cuidados com cabelo, barba e postura.</p>
                         </div>
                         <div class="product-bottom">
                             <div class="product-price">R$ 29,90</div>
                             <button type="button" class="btn-add-product" onclick="ShopCart.add('E-book: Guia do Homem de Respeito', 29.90)">
-                                <i class="fa-solid fa-book-open"></i> Adicionar E-book
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar E-book
                             </button>
                         </div>
                     </article>
@@ -934,486 +321,69 @@
             </section>
         </main>
 
-        <aside>
-            <div class="checkout-panel">
-                <h3><i class="fa-solid fa-bag-shopping"></i> Seu Pedido</h3>
+        <aside class="checkout-panel">
+            <h3>Seu Pedido</h3>
+            <div id="cartList" class="cart-list"></div>
+            <div id="cartTotal" class="cart-summary-total">Total: R$ 0,00</div>
 
-                <div id="cartContainer" class="cart-list"></div>
+            <div class="field-box">
+                <label for="customerName">Seu nome *</label>
+                <input id="customerName" type="text" class="field-input" placeholder="Digite seu nome">
+            </div>
 
-                <div class="cart-summary-total">
-                    Total: R$ <span id="cartTotal">0.00</span>
+            <div class="field-box">
+                <label for="deliveryType">Recebimento *</label>
+                <select id="deliveryType" class="field-input" onchange="ShopCheckout.toggleDeliveryFields()">
+                    <option value="retirada">Retirada na Barbearia</option>
+                    <option value="entrega">Entrega via Motoboy (Joinville)</option>
+                    <option value="digital">Envio Digital (Apenas E-book)</option>
+                </select>
+            </div>
+
+            <div id="addressContainer" class="field-box" style="display:none;">
+                <label for="customerAddress">Endereço de entrega *</label>
+                <input id="customerAddress" type="text" class="field-input" placeholder="Rua, número, bairro">
+            </div>
+
+            <div class="field-box">
+                <label for="paymentMethod">Forma de pagamento *</label>
+                <select id="paymentMethod" class="field-input" onchange="ShopCheckout.togglePaymentFields()">
+                    <option value="pix">Pix (QR Code / Copia e Cola)</option>
+                    <option value="card">Cartão (Maquininha / Link no WhatsApp)</option>
+                </select>
+            </div>
+
+            <div id="pixContainer" class="payment-box">
+                <div id="pixQrAmount" class="qr-amount-info">Valor no QR Code: R$ 0,00</div>
+                <div class="qr-wrapper">
+                    <canvas id="pixQrCanvas" width="180" height="180"></canvas>
                 </div>
+                <code id="pixCopiaCola" class="pix-code">Adicione itens para gerar o código</code>
+                <button type="button" class="btn-secondary-action" onclick="PixCheckout.copyKey()">Copiar Chave Pix</button>
+                <button type="button" class="btn-secondary-action" onclick="PixCheckout.copyCode()">Copiar Código Pix</button>
+            </div>
 
-                <form id="orderForm">
-                    <div class="field-box">
-                        <label for="customerName">Seu Nome *</label>
-                        <input type="text" id="customerName" class="field-input" placeholder="Ex: João Silva" required>
-                    </div>
+            <div id="cardContainer" class="payment-box">
+                <p style="font-size:0.84rem;color:#111111;margin:0;">
+                    Pagamento em cartão combinado no WhatsApp (maquininha na entrega/retirada ou link seguro), sem digitar CVV nesta página.
+                </p>
+            </div>
 
-                    <div class="field-box">
-                        <label for="deliveryMode">Recebimento *</label>
-                        <select id="deliveryMode" class="field-input" onchange="ShopUI.toggleDelivery()">
-                            <option value="Entrega via Motoboy">Entrega via Motoboy (Joinville)</option>
-                            <option value="Retirada na Barbearia">Retirada na Barbearia</option>
-                            <option value="Envio Digital (E-book)">Envio Digital (Apenas E-book)</option>
-                        </select>
-                    </div>
+            <button type="button" class="btn-confirm-payment" onclick="ShopCheckout.confirmOrder()">
+                Confirmar Pedido
+            </button>
 
-                    <div id="addressGroup" class="field-box">
-                        <label for="customerAddress">Endereço de Entrega *</label>
-                        <textarea id="customerAddress" class="field-input" rows="2" placeholder="Rua, número, bairro e complemento"></textarea>
-                    </div>
-
-                    <div class="field-box">
-                        <label for="paymentType">Forma de Pagamento *</label>
-                        <select id="paymentType" class="field-input" onchange="ShopUI.togglePayment()">
-                            <option value="Pix">Pix</option>
-                            <option value="Cartão">Cartão (Crédito / Débito)</option>
-                        </select>
-                    </div>
-
-                    <!-- Bloco Pix com Chave Pix, QR Code e Copia e Cola -->
-                    <div id="pixContainer" class="payment-box">
-                        <label style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Chave Pix:</label>
-                        <div class="pix-key-banner">47989149089</div>
-                        <button type="button" class="btn-secondary-action" onclick="ShopUI.copyPixKey()">
-                            <i class="fa-regular fa-copy"></i> Copiar Chave Pix (47989149089)
-                        </button>
-
-                        <label style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Escaneie o QR Code no seu banco:</label>
-                        <div class="qr-wrapper">
-                            <canvas id="pixQrCanvas" width="220" height="220"></canvas>
-                            <div class="qr-amount-info" id="pixQrAmount">Valor no QR Code: R$ 0,00</div>
-                        </div>
-
-                        <label style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase;">Pix Copia e Cola (com valor):</label>
-                        <span id="pixPayloadText" class="pix-code">Adicione itens para gerar o código</span>
-                        <button type="button" class="btn-secondary-action" onclick="ShopUI.copyPix()">
-                            <i class="fa-regular fa-copy"></i> Copiar Código Pix
-                        </button>
-                    </div>
-
-                    <!-- Bloco Cartão com dados e opção de salvar ou não -->
-                    <div id="cardContainer" class="payment-box">
-                        <div class="field-box">
-                            <label for="cardNumber">Número do Cartão *</label>
-                            <input type="text" id="cardNumber" class="field-input" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" oninput="ShopUI.formatCardNumber(this)">
-                        </div>
-
-                        <div class="field-box">
-                            <label for="cardHolder">Nome Impresso no Cartão *</label>
-                            <input type="text" id="cardHolder" class="field-input" placeholder="Como está no cartão">
-                        </div>
-
-                        <div class="card-row-2">
-                            <div class="field-box" style="margin-bottom: 0;">
-                                <label for="cardExpiry">Validade *</label>
-                                <input type="text" id="cardExpiry" class="field-input" inputmode="numeric" maxlength="5" placeholder="MM/AA" oninput="ShopUI.formatExpiry(this)">
-                            </div>
-                            <div class="field-box" style="margin-bottom: 0;">
-                                <label for="cardCvv">CVV *</label>
-                                <input type="password" id="cardCvv" class="field-input" inputmode="numeric" maxlength="4" placeholder="123">
-                            </div>
-                        </div>
-
-                        <div class="save-card-row">
-                            <label class="save-card-check">
-                                <input type="checkbox" id="saveCardCheck">
-                                <span>Salvar dados do cartão neste navegador</span>
-                            </label>
-                            <button type="button" class="btn-clear-card" onclick="ShopUI.clearSavedCard()">Esquecer cartão</button>
-                        </div>
-                    </div>
-
-                    <button type="button" class="btn-confirm-payment" onclick="ShopCheckout.confirmAndFinish()">
-                        <i class="fa-solid fa-check-circle"></i> Confirmar e Concluir Pagamento
-                    </button>
-
-                    <!-- Mensagem de confirmação com número do pedido, nome e itens -->
-                    <div id="orderConfirmationBox" class="order-confirmation-box"></div>
-                </form>
+            <div id="orderConfirmation" class="order-confirmation-box">
+                <h4>Resumo pronto para envio</h4>
+                <ul id="confirmedItemsList"></ul>
+                <button type="button" class="btn-whatsapp-send" onclick="ShopCheckout.sendToWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp
+                </button>
             </div>
         </aside>
     </div>
 
-    <footer>
-        <div class="container">
-            <div class="footer-logo">
-                <img src="../assets/logo.png" alt="Neros Studio">
-            </div>
-            <p>&copy; 2026 Neros Studio Barbearia. Todos os direitos reservados.</p>
-            <p>R. Orestes Guimarães, 720 - América, Joinville - SC</p>
-        </div>
-    </footer>
-
-    <a href="https://wa.me/5547989149089?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20d%C3%BAvidas%20ou%20agendar%20um%20hor%C3%A1rio%20no%20Neros%20Studio%20Barbearia." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <script>
-        const PixEMV = {
-            PIX_KEY: '+5547989149089',
-            MERCHANT_NAME: 'NEROS STUDIO',
-            MERCHANT_CITY: 'JOINVILLE',
-
-            formatField(id, value) {
-                const len = String(value.length).padStart(2, '0');
-                return `${id}${len}${value}`;
-            },
-
-            crc16(payload) {
-                let crc = 0xFFFF;
-                for (let i = 0; i < payload.length; i++) {
-                    crc ^= payload.charCodeAt(i) << 8;
-                    for (let bit = 0; bit < 8; bit++) {
-                        if ((crc & 0x8000) !== 0) {
-                            crc = (crc << 1) ^ 0x1021;
-                        } else {
-                            crc <<= 1;
-                        }
-                        crc &= 0xFFFF;
-                    }
-                }
-                return crc.toString(16).toUpperCase().padStart(4, '0');
-            },
-
-            buildPayload(amountNumber) {
-                const amountStr = amountNumber.toFixed(2);
-                const gui = this.formatField('00', 'br.gov.bcb.pix');
-                const key = this.formatField('01', this.PIX_KEY);
-                const merchantAccountInfo = this.formatField('26', gui + key);
-
-                const payloadWithoutCrc =
-                    this.formatField('00', '01') +
-                    merchantAccountInfo +
-                    this.formatField('52', '0000') +
-                    this.formatField('53', '986') +
-                    this.formatField('54', amountStr) +
-                    this.formatField('58', 'BR') +
-                    this.formatField('59', this.MERCHANT_NAME.slice(0, 25)) +
-                    this.formatField('60', this.MERCHANT_CITY.slice(0, 15)) +
-                    this.formatField('62', this.formatField('05', '***'));
-
-                const finalPayload = `${payloadWithoutCrc}6304`;
-                return finalPayload + this.crc16(finalPayload);
-            }
-        };
-
-        const BrandFilter = {
-            select(brand, btnEl) {
-                document.querySelectorAll('.brand-tab-btn').forEach(btn => btn.classList.remove('active'));
-                btnEl.classList.add('active');
-
-                document.querySelectorAll('.brand-section').forEach(sec => {
-                    sec.style.display = (brand === 'all' || sec.dataset.brand === brand) ? 'block' : 'none';
-                });
-            }
-        };
-
-        const ShopCart = {
-            items: [],
-
-            add(name, price) {
-                this.items.push({ name, price });
-                ShopUI.render();
-            },
-
-            addWithVariant(baseName, selectId, price) {
-                const selectEl = document.getElementById(selectId);
-                const variant = selectEl ? selectEl.value : '';
-                const fullName = variant ? `${baseName} (${variant})` : baseName;
-                this.add(fullName, price);
-            },
-
-            remove(index) {
-                this.items.splice(index, 1);
-                ShopUI.render();
-            },
-
-            total() {
-                return this.items.reduce((acc, item) => acc + item.price, 0);
-            }
-        };
-
-        const ShopUI = {
-            currentPixPayload: '',
-            CARD_STORAGE_KEY: 'neros_saved_card_demo',
-
-            init() {
-                const menuBtn = document.getElementById('menuBtn');
-                const navLinks = document.getElementById('navLinks');
-                if (menuBtn && navLinks) {
-                    menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
-                }
-
-                const navItems = document.querySelectorAll('#navLinks a');
-                navItems.forEach(item => {
-                    item.addEventListener('click', () => {
-                        navItems.forEach(a => a.classList.remove('active'));
-                        item.classList.add('active');
-                    });
-                });
-
-                this.loadSavedCard();
-                this.render();
-                this.toggleDelivery();
-                this.togglePayment();
-            },
-
-            formatCardNumber(input) {
-                const digits = input.value.replace(/\D/g, '').slice(0, 16);
-                input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-            },
-
-            formatExpiry(input) {
-                const digits = input.value.replace(/\D/g, '').slice(0, 4);
-                input.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-            },
-
-            loadSavedCard() {
-                try {
-                    const raw = localStorage.getItem(this.CARD_STORAGE_KEY);
-                    if (!raw) return;
-                    const data = JSON.parse(raw);
-                    if (data.number) document.getElementById('cardNumber').value = data.number;
-                    if (data.holder) document.getElementById('cardHolder').value = data.holder;
-                    if (data.expiry) document.getElementById('cardExpiry').value = data.expiry;
-                    document.getElementById('saveCardCheck').checked = true;
-                } catch (_) {
-                    // Ignora erro de storage
-                }
-            },
-
-            handleCardPersistence() {
-                const saveChecked = document.getElementById('saveCardCheck').checked;
-                const number = document.getElementById('cardNumber').value.trim();
-                const holder = document.getElementById('cardHolder').value.trim();
-                const expiry = document.getElementById('cardExpiry').value.trim();
-
-                if (saveChecked) {
-                    localStorage.setItem(this.CARD_STORAGE_KEY, JSON.stringify({ number, holder, expiry }));
-                    return 'Salvo no navegador pelo cliente';
-                }
-
-                localStorage.removeItem(this.CARD_STORAGE_KEY);
-                return 'Não salvo (uso único)';
-            },
-
-            clearSavedCard() {
-                localStorage.removeItem(this.CARD_STORAGE_KEY);
-                document.getElementById('saveCardCheck').checked = false;
-                document.getElementById('cardNumber').value = '';
-                document.getElementById('cardHolder').value = '';
-                document.getElementById('cardExpiry').value = '';
-                document.getElementById('cardCvv').value = '';
-                alert('Dados do cartão removidos deste navegador.');
-            },
-
-            render() {
-                const container = document.getElementById('cartContainer');
-                const totalEl = document.getElementById('cartTotal');
-                const totalValue = ShopCart.total();
-
-                if (ShopCart.items.length === 0) {
-                    container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; padding: 12px 0;">Nenhum item adicionado ainda.</p>';
-                } else {
-                    container.innerHTML = ShopCart.items.map((item, idx) => `
-                        <div class="cart-row">
-                            <div class="cart-row-details">
-                                <span>${item.name}</span>
-                                <span class="cart-row-price">R$ ${item.price.toFixed(2)}</span>
-                            </div>
-                            <button type="button" class="btn-remove-item" onclick="ShopCart.remove(${idx})" aria-label="Remover">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    `).join('');
-                }
-
-                totalEl.textContent = totalValue.toFixed(2);
-                this.updatePixQrCode(totalValue);
-            },
-
-            updatePixQrCode(totalValue) {
-                const canvas = document.getElementById('pixQrCanvas');
-                const amountLabel = document.getElementById('pixQrAmount');
-                const payloadText = document.getElementById('pixPayloadText');
-
-                if (!canvas || !amountLabel || !payloadText) return;
-
-                amountLabel.textContent = `Valor no QR Code: R$ ${totalValue.toFixed(2)}`;
-
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                if (totalValue <= 0) {
-                    this.currentPixPayload = '';
-                    payloadText.textContent = 'Chave Pix: 47989149089 — Adicione itens com valor para gerar o código';
-                    return;
-                }
-
-                const payload = PixEMV.buildPayload(totalValue);
-                this.currentPixPayload = payload;
-                payloadText.textContent = payload;
-
-                if (typeof qrcode === 'function') {
-                    const qr = qrcode(0, 'M');
-                    qr.addData(payload);
-                    qr.make();
-
-                    const count = qr.getModuleCount();
-                    const margin = 16;
-                    const cellSize = (canvas.width - margin * 2) / count;
-
-                    ctx.fillStyle = '#000000';
-                    for (let r = 0; r < count; r++) {
-                        for (let c = 0; c < count; c++) {
-                            if (qr.isDark(r, c)) {
-                                const x = Math.round(margin + c * cellSize);
-                                const y = Math.round(margin + r * cellSize);
-                                const w = Math.ceil(cellSize);
-                                const h = Math.ceil(cellSize);
-                                ctx.fillRect(x, y, w, h);
-                            }
-                        }
-                    }
-                }
-            },
-
-            toggleDelivery() {
-                const mode = document.getElementById('deliveryMode').value;
-                const addressGroup = document.getElementById('addressGroup');
-                addressGroup.style.display = mode === 'Entrega via Motoboy' ? 'block' : 'none';
-            },
-
-            togglePayment() {
-                const payment = document.getElementById('paymentType').value;
-                document.getElementById('pixContainer').style.display = payment === 'Pix' ? 'block' : 'none';
-                document.getElementById('cardContainer').style.display = payment === 'Cartão' ? 'block' : 'none';
-            },
-
-            copyPixKey() {
-                navigator.clipboard.writeText('47989149089').then(() => {
-                    alert('Chave Pix 47989149089 copiada!');
-                });
-            },
-
-            copyPix() {
-                if (!this.currentPixPayload) {
-                    alert('Adicione itens ao pedido para gerar o código Pix.');
-                    return;
-                }
-                navigator.clipboard.writeText(this.currentPixPayload).then(() => {
-                    alert('Código Pix Copia e Cola copiado!');
-                });
-            }
-        };
-
-        const ShopCheckout = {
-            PHONE: '5547989149089',
-            lastMessage: '',
-
-            generateOrderNumber() {
-                const now = new Date();
-                const y = now.getFullYear();
-                const m = String(now.getMonth() + 1).padStart(2, '0');
-                const d = String(now.getDate()).padStart(2, '0');
-                const rand = Math.floor(1000 + Math.random() * 9000);
-                return `NS-${y}${m}${d}-${rand}`;
-            },
-
-            buildMessage(orderNumber, name, delivery, address, paymentDetail) {
-                let text = `*PEDIDO CONCLUÍDO - NEROS STUDIO BARBEARIA*\n\n`;
-                text += `*Número do Pedido:* ${orderNumber}\n`;
-                text += `*Cliente:* ${name}\n`;
-                text += `*Recebimento:* ${delivery}\n`;
-                if (delivery === 'Entrega via Motoboy') {
-                    text += `*Endereço:* ${address}\n`;
-                }
-                text += `*Pagamento:* ${paymentDetail}\n`;
-
-                text += `\n*Itens Pedidos:*\n`;
-                ShopCart.items.forEach(item => {
-                    text += `• ${item.name} — R$ ${item.price.toFixed(2)}\n`;
-                });
-                text += `\n*Total: R$ ${ShopCart.total().toFixed(2)}*`;
-                return text;
-            },
-
-            sendToWhatsApp(text) {
-                window.open(`https://wa.me/${this.PHONE}?text=${encodeURIComponent(text)}`, '_blank');
-            },
-
-            confirmAndFinish() {
-                if (ShopCart.items.length === 0) {
-                    alert('Adicione pelo menos um produto ou e-book ao pedido.');
-                    return;
-                }
-
-                const name = document.getElementById('customerName').value.trim();
-                if (!name) {
-                    alert('Informe seu nome para continuar.');
-                    document.getElementById('customerName').focus();
-                    return;
-                }
-
-                const delivery = document.getElementById('deliveryMode').value;
-                const address = document.getElementById('customerAddress').value.trim();
-                if (delivery === 'Entrega via Motoboy' && !address) {
-                    alert('Informe o endereço completo para a entrega.');
-                    document.getElementById('customerAddress').focus();
-                    return;
-                }
-
-                const payment = document.getElementById('paymentType').value;
-                let paymentSummary = 'Pix — Chave 47989149089 (Confirmado)';
-
-                if (payment === 'Cartão') {
-                    const cardDigits = document.getElementById('cardNumber').value.replace(/\D/g, '');
-                    const cardHolder = document.getElementById('cardHolder').value.trim();
-                    const cardExpiry = document.getElementById('cardExpiry').value.trim();
-                    const cardCvv = document.getElementById('cardCvv').value.trim();
-
-                    if (cardDigits.length < 13 || !cardHolder || cardExpiry.length < 5 || cardCvv.length < 3) {
-                        alert('Preencha corretamente os dados do cartão para concluir o pagamento.');
-                        return;
-                    }
-
-                    const last4 = cardDigits.slice(-4);
-                    const saveStatus = ShopUI.handleCardPersistence();
-                    paymentSummary = `Cartão final ${last4} (${cardHolder}) — ${saveStatus}`;
-                }
-
-                const orderNumber = this.generateOrderNumber();
-                const total = ShopCart.total();
-                const message = this.buildMessage(orderNumber, name, delivery, address, paymentSummary);
-                this.lastMessage = message;
-
-                const itemsHtml = ShopCart.items
-                    .map(item => `<li>${item.name} — <strong>R$ ${item.price.toFixed(2)}</strong></li>`)
-                    .join('');
-
-                const box = document.getElementById('orderConfirmationBox');
-                box.innerHTML = `
-                    <h4><i class="fa-solid fa-circle-check"></i> Pagamento Concluído</h4>
-                    <p><strong>Número do Pedido:</strong> ${orderNumber}</p>
-                    <p><strong>Cliente:</strong> ${name}</p>
-                    <p><strong>Pagamento:</strong> ${paymentSummary}</p>
-                    <p><strong>Itens Pedidos:</strong></p>
-                    <ul>${itemsHtml}</ul>
-                    <p><strong>Total:</strong> R$ ${total.toFixed(2)}</p>
-                    <button type="button" class="btn-whatsapp-send" onclick="ShopCheckout.sendToWhatsApp(ShopCheckout.lastMessage)">
-                        <i class="fa-brands fa-whatsapp"></i> Enviar Comprovante no WhatsApp
-                    </button>
-                `;
-                box.style.display = 'block';
-
-                this.sendToWhatsApp(message);
-            }
-        };
-
-        document.addEventListener('DOMContentLoaded', () => ShopUI.init());
-    </script>
+    <script src="../js/main.js"></script>
+    <script src="../js/produtos.js"></script>
 </body>
 </html>

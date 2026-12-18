@@ -1,6 +1,7 @@
 :root {
-    --gold: #c9a227;
-    --gold-hover: #b38e1d;
+    --accent-soft: #f3f4f6;
+    --accent-border: #d1d5db;
+    --star-gray: #6b7280;
     --black: #111111;
     --white: #ffffff;
     --bg-gray: #f8f9fa;
@@ -9,7 +10,9 @@
     --border-light: #e5e5e5;
 }
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -65,7 +68,7 @@ header {
 
 .nav-links {
     display: flex;
-    gap: 32px;
+    gap: 24px;
     list-style: none;
     align-items: center;
 }
@@ -77,23 +80,17 @@ header {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    padding-bottom: 6px;
+    padding: 8px 12px;
+    border-radius: 4px;
     position: relative;
-    transition: color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-.nav-links a:hover::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background-color: var(--gold);
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: var(--accent-soft);
+    color: var(--black);
+    box-shadow: inset 0 -3px 0 var(--accent-border);
 }
 
 .mobile-menu-btn {
@@ -105,16 +102,16 @@ header {
     cursor: pointer;
 }
 
-/* Banner Principal Estilo Dark Premium */
+/* Banner Principal */
 .hero {
     min-height: 85vh;
-    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(26, 26, 26, 0.90) 100%),
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.96) 0%, rgba(26, 26, 26, 0.92) 100%),
                 url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80') center/cover no-repeat;
     display: flex;
     align-items: center;
     margin-top: 95px;
     padding: 70px 0;
-    border-bottom: 4px solid var(--gold);
+    border-bottom: 4px solid var(--border-light);
 }
 
 .hero-grid {
@@ -129,7 +126,7 @@ header {
 }
 
 .hero-subtitle {
-    color: var(--gold);
+    color: var(--accent-soft);
     font-size: 1.3rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -168,28 +165,30 @@ header {
     background-color: #111111;
     border-radius: 12px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-    border: 2px solid var(--gold);
+    border: 2px solid var(--accent-border);
 }
 
 .btn-hero {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background-color: var(--gold);
-    color: var(--black);
+    background-color: var(--black);
+    color: var(--white);
     padding: 15px 30px;
     font-size: 0.95rem;
     font-weight: 800;
     text-decoration: none;
     border-radius: 6px;
+    border: 1px solid var(--black);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.35);
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 .btn-hero:hover {
-    background-color: var(--gold-hover);
+    background-color: #262626;
+    border-color: #262626;
     transform: translateY(-2px);
 }
 
@@ -197,7 +196,7 @@ header {
     background-color: var(--black);
     padding: 32px 20px;
     text-align: center;
-    border-bottom: 4px solid var(--gold);
+    border-bottom: 4px solid var(--border-light);
 }
 
 .highlight-banner h2 {
@@ -209,7 +208,7 @@ header {
 }
 
 .highlight-banner h2 span {
-    color: var(--gold);
+    color: var(--accent-soft);
 }
 
 section {
@@ -237,7 +236,8 @@ section {
 .heading-line {
     width: 75px;
     height: 4px;
-    background-color: var(--gold);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
     border-radius: 2px;
 }
 
@@ -284,7 +284,7 @@ section {
 }
 
 .about-badges span i {
-    color: var(--gold);
+    color: var(--black);
 }
 
 .about-image img {
@@ -295,7 +295,7 @@ section {
     background-color: var(--black);
     border-radius: 8px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-    border-bottom: 5px solid var(--gold);
+    border-bottom: 5px solid var(--accent-border);
 }
 
 .services-section {
@@ -330,7 +330,7 @@ section {
 
 .services-table thead {
     background-color: var(--black);
-    border-bottom: 3px solid var(--gold);
+    border-bottom: 3px solid var(--accent-border);
 }
 
 .services-table th {
@@ -348,7 +348,7 @@ section {
 }
 
 .services-table tbody tr {
-    transition: all 0.25s ease;
+    transition: background-color 0.2s ease;
     border-bottom: 1px solid #eeeeee;
 }
 
@@ -361,7 +361,7 @@ section {
 }
 
 .services-table tbody tr:hover {
-    background-color: rgba(201, 162, 39, 0.08);
+    background-color: var(--accent-soft);
 }
 
 .services-table td {
@@ -386,7 +386,7 @@ section {
 }
 
 .services-table td i {
-    color: var(--gold);
+    color: var(--black);
     margin-right: 6px;
 }
 
@@ -438,7 +438,7 @@ section {
 }
 
 .stars {
-    color: var(--gold);
+    color: var(--star-gray);
     font-size: 1.2rem;
     margin: 4px 0;
 }
@@ -459,7 +459,7 @@ section {
     padding: 28px;
     border-radius: 8px;
     border: 1px solid var(--border-light);
-    border-left: 4px solid var(--gold);
+    border-left: 4px solid var(--black);
 }
 
 .review-header {
@@ -474,7 +474,7 @@ section {
     height: 50px;
     border-radius: 50%;
     background-color: var(--black);
-    color: var(--gold);
+    color: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -533,7 +533,7 @@ section {
     height: 48px;
     border-radius: 8px;
     background-color: var(--black);
-    color: var(--gold);
+    color: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -582,7 +582,7 @@ footer {
     color: #cccccc;
     padding: 50px 20px;
     text-align: center;
-    border-top: 4px solid var(--gold);
+    border-top: 4px solid var(--border-light);
 }
 
 .footer-logo {
@@ -656,7 +656,7 @@ footer p {
         width: 100%;
         background-color: var(--white);
         padding: 25px 0;
-        border-bottom: 2px solid var(--gold);
+        border-bottom: 2px solid var(--border-light);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
     }
 
