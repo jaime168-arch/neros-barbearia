@@ -19,6 +19,37 @@ const BrandFilter = {
     }
 };
 
+const DeliveryRules = {
+    isOnlyEbook(items) {
+        if (!Array.isArray(items) || items.length === 0) return false;
+        return items.every((item) => {
+            const name = String(item.name || '').toLowerCase();
+            return name.includes('e-book');
+        });
+    },
+
+    syncOption(items) {
+        const select = document.getElementById('deliveryType');
+        if (!select) return;
+
+        const digitalOption = select.querySelector('option[value="digital"]');
+        if (!digitalOption) return;
+
+        const onlyEbook = this.isOnlyEbook(items);
+
+        digitalOption.hidden = !onlyEbook;
+        digitalOption.disabled = !onlyEbook;
+
+        if (onlyEbook) {
+            select.value = 'digital';
+        } else if (select.value === 'digital') {
+            select.value = 'retirada';
+        }
+
+        ShopCheckout.toggleDeliveryFields();
+    }
+};
+
 const ShopCart = {
     items: [],
 
@@ -89,6 +120,7 @@ const ShopCart = {
 
         const total = this.getTotal();
         totalEl.textContent = `Total: R$ ${this.formatBRL(total)}`;
+        DeliveryRules.syncOption(this.items);
         PixCheckout.update(total);
     }
 };
@@ -107,24 +139,54 @@ const PixCheckout = {
     },
 
     tlv(id, value) {
-        return `${id}${String(value.length).padStart(2, '0')}${value}`;
+        const clean = String(value ?? '');
+        return `${id}${String(clean.length).padStart(2, '0')}${clean}`;
+    },
+
+    normalizeKey(rawKey) {
+        const trimmed = String(rawKey || '').trim();
+        const digits = trimmed.replace(/\D/g, '');
+        if (!trimmed.includes('@') && (digits.length === 10 || digits.length === 11)) {
+            return `+55${digits}`;
+        }
+        return trimmed;
+    },
+
+    sanitizeText(str, maxLen) {
+        return String(str || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^A-Za-z0-9 .,-]/g, '')
+            .trim()
+            .toUpperCase()
+            .slice(0, maxLen);
     },
 
     buildPayload(amount) {
+        const key = this.normalizeKey(PIX_KEY);
+        const merchantName = this.sanitizeText(PIX_MERCHANT_NAME, 25) || 'NEROS STUDIO';
+        const merchantCity = this.sanitizeText(PIX_MERCHANT_CITY, 15) || 'JOINVILLE';
+
         const gui = this.tlv('00', 'br.gov.bcb.pix');
-        const keyField = this.tlv('01', PIX_KEY.trim());
+        const keyField = this.tlv('01', key);
         const merchantAccount = this.tlv('26', `${gui}${keyField}`);
+
+        const amountField =
+            Number.isFinite(amount) && amount > 0 ? this.tlv('54', amount.toFixed(2)) : '';
+
+        const txidField = this.tlv('05', 'NEROS');
+        const additionalData = this.tlv('62', txidField);
 
         const withoutCrc =
             this.tlv('00', '01') +
             merchantAccount +
             this.tlv('52', '0000') +
             this.tlv('53', '986') +
-            (amount > 0 ? this.tlv('54', amount.toFixed(2)) : '') +
+            amountField +
             this.tlv('58', 'BR') +
-            this.tlv('59', PIX_MERCHANT_NAME.slice(0, 25)) +
-            this.tlv('60', PIX_MERCHANT_CITY.slice(0, 15)) +
-            this.tlv('62', this.tlv('05', '***')) +
+            this.tlv('59', merchantName) +
+            this.tlv('60', merchantCity) +
+            additionalData +
             '6304';
 
         return `${withoutCrc}${this.crc16(withoutCrc)}`;
@@ -132,34 +194,51 @@ const PixCheckout = {
 
     renderQr(payload) {
         const canvas = document.getElementById('pixQrCanvas');
-        if (!canvas || typeof qrcode === 'undefined') return;
+        if (!canvas) return;
 
         const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!ctx) return;
 
-        const qr = qrcode(0, 'M');
-        qr.addData(payload);
-        qr.make();
+        if (typeof qrcode === 'undefined') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#111111';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('QR indisponível (sem lib)', 14, canvas.height / 2);
+            return;
+        }
 
-        const count = qr.getModuleCount();
-        const margin = 10;
-        const cell = (canvas.width - margin * 2) / count;
+        try {
+            const qr = qrcode(0, 'M');
+            qr.addData(payload);
+            qr.make();
 
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const count = qr.getModuleCount();
+            const margin = 10;
+            const cell = (canvas.width - margin * 2) / count;
 
-        ctx.fillStyle = '#111111';
-        for (let r = 0; r < count; r += 1) {
-            for (let c = 0; c < count; c += 1) {
-                if (qr.isDark(r, c)) {
-                    ctx.fillRect(
-                        Math.round(margin + c * cell),
-                        Math.round(margin + r * cell),
-                        Math.ceil(cell),
-                        Math.ceil(cell)
-                    );
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#111111';
+            for (let r = 0; r < count; r += 1) {
+                for (let c = 0; c < count; c += 1) {
+                    if (qr.isDark(r, c)) {
+                        ctx.fillRect(
+                            Math.round(margin + c * cell),
+                            Math.round(margin + r * cell),
+                            Math.ceil(cell),
+                            Math.ceil(cell)
+                        );
+                    }
                 }
             }
+        } catch (err) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('Erro ao gerar QR Code', 24, canvas.height / 2);
         }
     },
 
@@ -172,7 +251,7 @@ const PixCheckout = {
         }
         if (!codeEl) return;
 
-        if (total <= 0) {
+        if (!total || total <= 0) {
             codeEl.textContent = 'Adicione itens para gerar o código';
             const canvas = document.getElementById('pixQrCanvas');
             canvas?.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
@@ -181,11 +260,12 @@ const PixCheckout = {
 
         const payload = this.buildPayload(total);
         codeEl.textContent = payload;
-        this.renderQr(payload);
+        requestAnimationFrame(() => this.renderQr(payload));
     },
 
     copyKey() {
-        navigator.clipboard?.writeText(PIX_KEY);
+        const key = this.normalizeKey(PIX_KEY);
+        navigator.clipboard?.writeText(key);
     },
 
     copyCode() {
@@ -205,6 +285,10 @@ const ShopCheckout = {
 
         if (pixBox) pixBox.style.display = method === 'pix' ? 'block' : 'none';
         if (cardBox) cardBox.style.display = method === 'card' ? 'block' : 'none';
+
+        if (method === 'pix') {
+            PixCheckout.update(ShopCart.getTotal());
+        }
     },
 
     toggleDeliveryFields() {
